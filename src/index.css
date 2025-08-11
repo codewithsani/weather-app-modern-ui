@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme primitives */
+:root {
+  --bg: 246 248 252;
+  --card: 255 255 255;
+  --fg: 15 23 42;
+  color-scheme: light dark;
+}
+:root.dark {
+  --bg: 2 6 23;
+  --card: 15 23 42;
+  --fg: 226 232 240;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply antialiased;
+  background:
+    radial-gradient(1200px 800px at 90% -10%, rgba(56,189,248,.35), transparent 60%),
+    radial-gradient(1200px 800px at -10% 10%, rgba(192,132,252,.35), transparent 60%),
+    linear-gradient(to bottom, rgb(var(--bg)) 0%, rgb(var(--bg)) 100%);
+  color: rgb(var(--fg));
+  transition: background-color .3s ease, color .3s ease;
+}
+
+/* Glass card */
+.glass {
+  @apply rounded-3xl border border-white/20 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-md shadow-glass;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium transition;
+  @apply border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/10 hover:bg-white/80 dark:hover:bg-white/15;
+  @apply backdrop-blur;
+}
+.btn-primary {
+  @apply bg-gradient-to-tr from-sky-500 to-fuchsia-500 text-white border-0 hover:brightness-110;
+}
+
+/* Inputs */
+.input {
+  @apply w-full rounded-2xl px-4 py-2 border border-white/20 dark:border-white/10 bg-white/60 dark:bg-white/10 backdrop-blur outline-none;
+  @apply focus:ring-2 ring-sky-300 dark:ring-sky-600;
+}
+
+/* Badges & pills */
+.pill {
+  @apply rounded-full px-3 py-1 text-xs bg-white/40 dark:bg-white/10 border border-white/20 dark:border-white/10;
+}
